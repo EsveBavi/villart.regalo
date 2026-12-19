@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Envío Navideño • Villa Art</title>
+  <meta name="description" content="Panel interno para enviar regalos navideños por WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Tailwind (Play CDN) + tokens de marca -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind.config.js"></script>
+
+  <!-- Tipografías e íconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="min-h-screen bg-villa-stripes text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Capa de confeti (js/shared/confetti.js) -->
+  <div id="confetti-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-50"></div>
+
+  <header class="sticky top-0 z-30 px-gutter-md pt-gutter-sm pb-gutter-xs">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-surface/90 backdrop-blur-md border-2 border-dashed border-rosa-fondo-raya shadow-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-9 h-9 shrink-0 rounded-full bg-light-primary-container flex items-center justify-center border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-md text-light-on-primary-container" style="font-variation-settings: 'FILL' 1;">redeem</span>
+        </span>
+        <h1 class="font-headline text-label-lg sm:text-headline-md text-light-on-surface leading-tight">Panel de Envío Navideño • Villa Art</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="adm-conn" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+          <span id="adm-conn-dot" class="w-2 h-2 rounded-full bg-light-success"></span><span id="adm-conn-text">En línea · modo enlace</span>
+        </span>
+        <a id="adm-preview-link" href="index.html" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:brightness-95">
+          <span class="material-symbols-outlined text-body-md">visibility</span>Ver experiencia
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-page-margin pt-gutter-md pb-section flex flex-col gap-gutter-lg">
+    <!-- Estadísticas -->
+    <section aria-label="Estadísticas" class="grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md">
+      <div class="stat-card bg-light-surface rounded-lg p-gutter-md border-2 border-dashed border-rosa-fondo-raya crochet-card-shadow text-center">
+        <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Preparados</p>
+        <p id="stat-total" class="font-display text-headline-lg sm:text-display-lg text-light-primary">0</p>
+      </div>
+      <div class="stat-card bg-light-surface rounded-lg p-gutter-md border-2 border-dashed border-verde-menta crochet-card-shadow text-center">
+        <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Enviados</p>
+        <p id="stat-sent" class="font-display text-headline-lg sm:text-display-lg text-light-secondary">0</p>
+      </div>
+      <div class="stat-card bg-light-surface rounded-lg p-gutter-md border-2 border-dashed border-amarillo-estrella crochet-card-shadow text-center">
+        <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Pendientes</p>
+        <p id="stat-pending" class="font-display text-headline-lg sm:text-display-lg text-light-tertiary">0</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Formulario -->
+      <section class="lg:col-span-7 bg-light-surface rounded-xl p-gutter-lg border-2 border-dashed border-rosa-fondo-raya crochet-card-shadow flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md flex items-center gap-2"><span>💌</span> Nuevo regalo personalizado</h2>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg">Nombre del cliente</span>
+          <input id="adm-name" type="text" maxlength="60" placeholder="Ej. Sofía Martínez" autocomplete="off" class="adm-input">
+        </label>
+
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-lg">Número de WhatsApp</span>
+          <div class="flex gap-gutter-sm">
+            <select id="adm-cc" aria-label="Código de país" class="adm-input !w-auto shrink-0">
+              <option value="52">🇲🇽 +52</option>
+              <option value="57">🇨🇴 +57</option>
+              <option value="54">🇦🇷 +54</option>
+              <option value="56">🇨🇱 +56</option>
+              <option value="51">🇵🇪 +51</option>
+              <option value="593">🇪🇨 +593</option>
+              <option value="58">🇻🇪 +58</option>
+              <option value="591">🇧🇴 +591</option>
+              <option value="595">🇵🇾 +595</option>
+              <option value="598">🇺🇾 +598</option>
+              <option value="502">🇬🇹 +502</option>
+              <option value="503">🇸🇻 +503</option>
+              <option value="504">🇭🇳 +504</option>
+              <option value="505">🇳🇮 +505</option>
+              <option value="506">🇨🇷 +506</option>
+              <option value="507">🇵🇦 +507</option>
+              <option value="53">🇨🇺 +53</option>
+              <option value="1">🇺🇸 +1</option>
+              <option value="34">🇪🇸 +34</option>
+            </select>
+            <input id="adm-phone" type="tel" inputmode="numeric" placeholder="55 1234 5678" autocomplete="off" class="adm-input flex-1 min-w-0">
+          </div>
+          <span id="adm-phone-hint" class="font-body text-label-sm text-light-on-surface-variant">Solo números, sin el código de país.</span>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg flex items-center justify-between">Dedicatoria / mensaje especial
+            <button type="button" data-action="reset-message" class="font-body text-label-sm text-light-primary underline">Restaurar texto</button>
+          </span>
+          <textarea id="adm-msg" rows="5" class="adm-input resize-y"></textarea>
+          <span class="font-body text-label-sm text-light-on-surface-variant"><b>[Nombre]</b> se cambia por el nombre del cliente y <b>[Enlace]</b> por su enlace. Si no pones [Enlace], se agrega al final.</span>
+        </label>
+
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-lg">Regalo inicial en el árbol</span>
+          <div id="adm-gifts" class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-gift="yellow" data-action="set-gift" data-arg="yellow" class="adm-gift">
+              <span class="gift-swatch" style="background:#F4C95D"><i style="background:#D94E5A"></i></span>Amarillo / Rojo
+            </button>
+            <button type="button" data-gift="pink" data-action="set-gift" data-arg="pink" class="adm-gift">
+              <span class="gift-swatch" style="background:#F06BA8"><i style="background:#FFFDF9"></i></span>Rosa / Blanco
+            </button>
+            <button type="button" data-gift="blue" data-action="set-gift" data-arg="blue" class="adm-gift">
+              <span class="gift-swatch" style="background:#8AB4E8"><i style="background:#76B087"></i></span>Azul / Verde
+            </button>
+          </div>
+        </div>
+
+        <!-- Enlace generado -->
+        <div class="rounded-lg bg-light-surface-container-low border-2 border-dashed border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg flex items-center gap-1"><span class="material-symbols-outlined text-title-md">link</span>Enlace único</span>
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input id="adm-link" type="text" readonly class="adm-input flex-1 min-w-0 font-mono !text-label-sm !bg-light-surface">
+            <button type="button" data-action="copy-link" class="btn-cushion shrink-0 px-gutter-md py-2.5 rounded-full bg-light-secondary text-white font-label text-label-lg flex items-center justify-center gap-1 active:translate-y-[3px] transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-title-md">content_copy</span><span id="adm-copy-label">Copiar enlace</span>
+            </button>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Dirección donde está publicada la página (dominio)</span>
+            <input id="adm-base" type="url" placeholder="https://tu-dominio.com/" class="adm-input !py-2 !text-label-sm">
+          </label>
+          <p id="adm-base-warn" hidden class="font-body text-label-sm text-light-error">⚠️ Estás abriendo el archivo desde tu computadora: escribe arriba el dominio donde publicarás la página, o el enlace no funcionará en el teléfono del cliente.</p>
+        </div>
+
+        <!-- Configuración API colapsable -->
+        <details id="adm-api" class="rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface group">
+          <summary class="cursor-pointer list-none px-gutter-md py-3 flex items-center justify-between font-label text-label-lg">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-title-md">settings</span>Configuración de WhatsApp Cloud API (opcional)</span>
+            <span class="material-symbols-outlined transition-transform duration-state-change group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="px-gutter-md pb-gutter-md flex flex-col gap-gutter-sm">
+            <label class="flex items-center gap-2 font-body text-body-md">
+              <input id="api-enabled" type="checkbox" class="rounded text-light-primary focus:ring-light-primary"> Usar Cloud API para enviar automáticamente
+            </label>
+            <label class="flex flex-col gap-1"><span class="font-body text-label-sm">Token de acceso (API Key)</span>
+              <input id="api-token" type="password" autocomplete="off" class="adm-input !py-2"></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1"><span class="font-body text-label-sm">ID del número de teléfono</span>
+                <input id="api-phone-id" type="text" class="adm-input !py-2"></label>
+              <label class="flex flex-col gap-1"><span class="font-body text-label-sm">Versión de Graph API</span>
+                <input id="api-version" type="text" placeholder="v23.0" class="adm-input !py-2"></label>
+              <label class="flex flex-col gap-1"><span class="font-body text-label-sm">Nombre de la plantilla aprobada</span>
+                <input id="api-template" type="text" placeholder="regalo_navidad" class="adm-input !py-2"></label>
+              <label class="flex flex-col gap-1"><span class="font-body text-label-sm">Idioma de la plantilla</span>
+                <input id="api-lang" type="text" placeholder="es_MX" class="adm-input !py-2"></label>
+            </div>
+            <p class="font-body text-label-sm text-light-on-surface-variant">La plantilla debe tener 2 variables: <b>{{1}}</b> = nombre y <b>{{2}}</b> = enlace. Si la API falla o está apagada, se abre WhatsApp con el mensaje listo (api.whatsapp.com/send).</p>
+            <p class="font-body text-label-sm text-light-error">🔒 El token queda guardado en este navegador. Úsalo solo en tu computadora y no compartas esta página con ?view=admin.</p>
+            <button type="button" data-action="save-api" class="self-start px-gutter-md py-2 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Guardar configuración</button>
+          </div>
+        </details>
+
+        <!-- Acciones -->
+        <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+          <button id="adm-send" type="button" data-action="send" class="btn-cushion flex-1 py-4 px-gutter-lg rounded-full bg-light-primary text-white font-label text-title-md flex items-center justify-center gap-2 active:translate-y-[3px] transition-transform duration-state-change disabled:opacity-70">
+            <span id="adm-send-icon">🚀</span><span id="adm-send-label">Enviar Regalo por WhatsApp</span>
+          </button>
+          <button type="button" data-action="save-pending" class="py-4 px-gutter-md rounded-full bg-light-surface-container text-light-on-surface border-2 border-dashed border-rosa-fondo-raya font-label text-label-lg">
+            Guardar como pendiente
+          </button>
+        </div>
+        <p id="adm-form-error" hidden role="alert" class="font-body text-body-md text-light-error"></p>
+      </section>
+
+      <!-- Vista previa + historial -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <section class="bg-light-surface rounded-xl p-gutter-lg border-2 border-dashed border-verde-menta crochet-card-shadow">
+          <h2 class="font-headline text-title-md mb-gutter-sm flex items-center gap-2"><span>👀</span> Así lo verá tu cliente</h2>
+          <div class="wa-bubble">
+            <p id="adm-preview" class="whitespace-pre-wrap break-words font-body text-body-md"></p>
+            <span class="block text-right text-[11px] text-marron-suave mt-1">✓✓</span>
+          </div>
+        </section>
+
+        <section class="bg-light-surface rounded-xl p-gutter-lg border-2 border-dashed border-rosa-fondo-raya crochet-card-shadow flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md flex items-center gap-2"><span>📜</span> Envíos recientes</h2>
+            <button type="button" data-action="export-csv" class="font-body text-label-sm text-light-primary underline">Exportar CSV</button>
+          </div>
+          <div id="adm-history" class="flex flex-col gap-gutter-sm max-h-[560px] overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="adm-toast" role="status" aria-live="polite" class="fixed left-1/2 bottom-6 -translate-x-1/2 z-50 px-gutter-lg py-3 rounded-full bg-marron-oscuro text-crema-calido font-label text-label-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-surface-enter"></div>
+
+  <script type="module" src="js/admin/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* =========================================================
+   Villa Art · Panel de administración
+   ========================================================= */
+.adm-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid #E6C7D1;
+  background: #FFFDF9;
+  color: #4A353B;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.adm-input:focus { outline: none; border-color: #C64985; box-shadow: 0 0 0 4px rgba(198, 73, 133, 0.15); }
+.adm-input.is-invalid { border-color: #BA1A1A; }
+.adm-gift {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 6px; border-radius: 18px; border: 2px dashed #E6C7D1; background: #FFFDF9;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 13px; line-height: 16px; color: #4A353B;
+  transition: transform 140ms ease-out, background 140ms ease-out, border-color 140ms ease-out;
+}
+.adm-gift:active { transform: scale(0.96); }
+.adm-gift.is-active { background: #FFD9E5; border-color: #C64985; border-style: solid; }
+.gift-swatch {
+  position: relative; width: 34px; height: 30px; border-radius: 8px;
+  box-shadow: inset 0 -4px 0 rgba(74, 53, 59, 0.15), 0 3px 0 rgba(74, 53, 59, 0.15);
+}
+.gift-swatch i { position: absolute; left: 50%; top: 0; bottom: 0; width: 7px; transform: translateX(-50%); }
+.wa-bubble {
+  position: relative; background: #DCF8C6; border-radius: 14px 14px 14px 4px; padding: 10px 12px; color: #1f2c24;
+  box-shadow: 0 2px 0 rgba(74, 53, 59, 0.12);
+  background-image: radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px); background-size: 8px 8px;
+}
+.adm-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 9999px; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 12px; }
+.adm-badge.pendiente { background: #FFF1C9; color: #6B4E00; }
+.adm-badge.enviado { background: #D9F5DF; color: #00210E; }
+.adm-badge.abierto { background: #FFD9E5; color: #3E0022; }
+.adm-mini { width: 32px; height: 32px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: #FFECF1; color: #4A353B; border: 1px solid #E6C7D1; transition: background 140ms ease-out; }
+.adm-mini:hover { background: #FFD9E5; }
+.adm-mini .material-symbols-outlined { font-size: 18px; }
+@keyframes admSpin { to { transform: rotate(360deg); } }
+.adm-spin { display: inline-block; animation: admSpin 0.9s linear infinite; }
+@keyframes admPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.adm-pop { display: inline-block; animation: admPop 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.adm-send-ok { background: #316946 !important; }
+details#adm-api summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { .adm-spin, .adm-pop { animation: none !important; } }

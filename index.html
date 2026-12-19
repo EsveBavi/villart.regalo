@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Villa Art — Experiencia Navideña</title>
+  <meta name="description" content="Un regalo navideño hecho a mano de Villa Art (@villaart.tejidoyarte).">
+
+  <!-- Tailwind (Play CDN) + tokens de marca -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind.config.js"></script>
+
+  <!-- Tipografías e íconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cliente.css">
+</head>
+<body class="min-h-screen bg-villa-stripes text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Copos de nieve decorativos -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <svg class="animate-snow-slow absolute top-14 left-6 w-7 h-7 text-crema-calido/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>
+    </svg>
+    <svg class="animate-snow-fast absolute top-28 right-6 w-6 h-6 text-crema-calido/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>
+    </svg>
+    <svg class="animate-snow-slow absolute bottom-24 left-8 w-5 h-5 text-crema-calido/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2v20M2 12h20"></path>
+    </svg>
+    <svg class="animate-snow-fast absolute bottom-32 right-8 w-7 h-7 text-crema-calido/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>
+    </svg>
+  </div>
+
+  <!-- Contenedor Confeti -->
+  <div id="confetti-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-50"></div>
+
+  <!-- Barra superior flotante -->
+  <header class="sticky top-0 z-30 px-gutter-md pt-gutter-sm pb-gutter-xs">
+    <nav aria-label="Navegación principal" class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface/90 backdrop-blur-md border-2 border-dashed border-rosa-fondo-raya shadow-sm">
+      <button type="button" data-action="go-to-step" data-arg="1" class="flex items-center text-left focus-visible:outline-none">
+        <img src="img/logo.png" alt="Villa Art — Tejido y Arte" width="1440" height="1440" decoding="async" draggable="false" class="h-10 w-[125px] shrink-0 rounded-full object-cover object-[50%_52%]">
+      </button>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="btn-step-tree" type="button" data-action="go-to-step" data-arg="3" class="hidden px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Árbol</button>
+        <button id="btn-step-games" type="button" data-action="go-to-step" data-arg="4" class="hidden px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Juegos</button>
+        <button id="btn-audio-toggle" type="button" data-action="toggle-audio" aria-label="Activar o silenciar sonido navideño" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-primary-container transition-colors duration-state-change">
+          <span id="audio-icon" class="material-symbols-outlined text-title-md">volume_off</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 max-w-md mx-auto px-page-margin pt-gutter-sm pb-section flex flex-col gap-gutter-lg">
+
+    <!-- ==================== PASO 1: EL SOBRE NAVIDEÑO ==================== -->
+    <section id="step-1" class="flex flex-col items-center text-center gap-gutter-lg pt-gutter-sm">
+      <div class="bg-light-surface/95 rounded-lg px-gutter-lg py-gutter-md border-2 border-dashed border-rosa-fondo-raya shadow-sm w-full">
+        <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant mb-1">@villaart.tejidoyarte</p>
+        <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">
+          Tienes un regalo especial de Villa Art ✨
+        </h1>
+      </div>
+
+      <!-- Ilustración Sobre Crochet Interactivo (3 capas: solapa triangular -> tarjeta -> bolsillo V-fold + sello tejido) -->
+      <div id="envelope-wrapper" class="relative w-[308px] h-[310px] mx-auto select-none cursor-pointer" data-action="open-envelope">
+        <svg class="absolute inset-0 w-full h-full z-0 drop-shadow-sm" viewBox="0 0 308 310" aria-hidden="true">
+          <defs>
+            <linearGradient id="envBackFlapMain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F7C2D2"></stop>
+              <stop offset="100%" stop-color="#EEABC0"></stop>
+            </linearGradient>
+            <linearGradient id="envPocketGradMain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F8C8D7"></stop>
+              <stop offset="100%" stop-color="#F3B3C7"></stop>
+            </linearGradient>
+            <linearGradient id="envSideGradMain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAD4DF"></stop>
+              <stop offset="100%" stop-color="#F4B7C9"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M16 118 L142 18 Q154 8 166 18 L292 118 Z" fill="url(#envBackFlapMain)" stroke="#E39BB1" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M28 114 L145 25 Q154 18 163 25 L280 114" fill="none" stroke="#FFFDF9" stroke-opacity="0.65" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"></path>
+          <rect x="16" y="114" width="276" height="176" rx="18" fill="#E39BB1"></rect>
+        </svg>
+
+        <!-- Carta dentro del sobre: al iniciar se copia aquí la misma carta del paso 2 -->
+        <div id="envelope-card" class="envelope-card absolute z-10" aria-hidden="true"></div>
+
+        <svg class="absolute inset-0 w-full h-full z-20 pointer-events-none" viewBox="0 0 308 310" aria-hidden="true">
+          <path d="M16 118 L154 214 L34 290 Q16 290 16 272 Z" fill="url(#envSideGradMain)" stroke="#E69EB4" stroke-width="1.2"></path>
+          <path d="M292 118 L154 214 L274 290 Q292 290 292 272 Z" fill="url(#envSideGradMain)" stroke="#E69EB4" stroke-width="1.2"></path>
+          <path d="M16 278 Q16 290 34 290 L274 290 Q292 290 292 278 L166 196 Q154 188 142 196 Z" fill="url(#envPocketGradMain)" stroke="#E298AE" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M24 128 L142 204 M284 128 L166 204" fill="none" stroke="#FFFDF9" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"></path>
+          <path d="M26 282 L144 205 Q154 198 164 205 L282 282" fill="none" stroke="#C97C93" stroke-opacity="0.7" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"></path>
+          <circle cx="154" cy="204" r="24" fill="#E89CB4" stroke="#FFFDF9" stroke-opacity="0.7" stroke-width="1.5"></circle>
+          <circle cx="154" cy="204" r="19" fill="none" stroke="#C97C93" stroke-width="1.5" stroke-dasharray="3 2.5"></circle>
+          <circle cx="154" cy="204" r="13" fill="#F2B4C8" stroke="#C97C93" stroke-width="1.4"></circle>
+          <circle cx="154" cy="204" r="7" fill="none" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="2 2"></circle>
+          <circle cx="151" cy="201" r="1.5" fill="#9E526A"></circle>
+          <circle cx="157" cy="201" r="1.5" fill="#9E526A"></circle>
+          <circle cx="151" cy="207" r="1.5" fill="#9E526A"></circle>
+          <circle cx="157" cy="207" r="1.5" fill="#9E526A"></circle>
+          <!-- Nombre del cliente, escrito en el frente del sobre -->
+          <text id="envelope-recipient" x="154" y="266" text-anchor="middle" class="envelope-recipient">Para: Sofía ✨</text>
+        </svg>
+      </div>
+
+      <!-- Campo opcional si no viene nombre en URL -->
+      <div id="manual-name-box" class="w-full max-w-xs bg-light-surface rounded-lg p-gutter-md border border-light-outline-variant shadow-sm">
+        <label class="flex flex-col gap-gutter-xs text-left">
+          <span class="font-label text-label-sm text-light-on-surface-variant">¿Cuál es tu nombre? (Personaliza tu tarjeta)</span>
+          <input id="manual-name-input" type="text" placeholder="Ej. Sofía" class="w-full rounded-md border-2 border-light-outline-variant bg-light-surface px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
+        </label>
+      </div>
+
+      <!-- Botón abrir sobre -->
+      <button type="button" data-action="open-envelope" class="btn-cushion w-full max-w-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary border-2 border-dashed border-crema-calido hover:brightness-105 active:translate-y-0.5 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+        <span class="font-label text-label-lg">Toca para abrir</span>
+      </button>
+
+      <p class="font-body text-label-sm text-light-on-surface">De: Villa Art • Tejido y Arte</p>
+    </section>
+
+    <!-- ==================== PASO 2: TARJETA 3D FLIP ==================== -->
+    <section id="step-2" hidden class="flex flex-col items-center gap-gutter-md pt-gutter-xs">
+      <div id="card-stage" class="flip-perspective w-full">
+        <div id="card-flip-inner" data-action="toggle-flip-card" class="flip-inner relative w-full cursor-pointer">
+
+          <!-- CARA FRONTAL: cartafrente.png + nombre del cliente en el renglón "Para:" -->
+          <article class="flip-face absolute inset-0 w-full">
+            <div id="card-front-art" class="card-art">
+              <img src="img/cartafrente.png" alt="Carta de Navidad de Villa Art: ¡Feliz Navidad! les desea Villa Art" width="2394" height="1696" decoding="async" fetchpriority="high" draggable="false">
+              <svg class="card-art-overlay" viewBox="0 0 2394 1696" aria-hidden="true" focusable="false">
+                <!-- Con dedicatoria personalizada se tapa el texto de la imagen y se escribe la nueva -->
+                <rect data-dedication-patch x="690" y="1015" width="1000" height="190" fill="#FFFFFF" hidden></rect>
+                <foreignObject data-dedication-box x="640" y="1000" width="1100" height="240" hidden>
+                  <div xmlns="http://www.w3.org/1999/xhtml" class="card-dedication" data-dedication></div>
+                </foreignObject>
+                <text data-recipient-name class="card-recipient" x="978" y="1358" font-size="56">Sofía</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- CARA TRASERA: cartatrasera.png -->
+          <article class="flip-face flip-back absolute inset-0 w-full">
+            <div class="card-art">
+              <img src="img/cartatrasera.png" alt="Reverso de la carta: gracias por elegir productos hechos a mano y con amor" width="2336" height="1752" loading="lazy" decoding="async" draggable="false">
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Controles debajo de la tarjeta -->
+      <div class="card-controls w-full flex flex-col gap-gutter-sm items-center">
+        <button type="button" data-action="toggle-flip-card" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-crema-pergamino text-light-on-surface border-2 border-dashed border-rosa-vibrante shadow-sm hover:bg-light-primary-container active:translate-y-0.5 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">360</span>
+          <span class="font-label text-label-lg">Voltear tarjeta (3D)</span>
+        </button>
+
+        <button type="button" data-action="open-gift-tree" class="btn-cushion w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary border-2 border-dashed border-crema-calido hover:brightness-105 active:translate-y-0.5 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span>
+          <span class="font-label text-label-lg">Abrir mi regalo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PASO 3: ÁRBOL CROCHET 3D INTERACTIVO ==================== -->
+    <section id="step-3" hidden class="flex flex-col items-center gap-gutter-md">
+      <!-- Árbol tejido (foto) con esferas, luces y regalos interactivos encima.
+           Coordenadas del SVG en píxeles de la imagen; el recorte deja 20 px de margen alrededor del árbol. -->
+      <div class="tree-stage">
+        <img class="tree-photo" src="img/arbolfondo.png" alt="Árbol de Navidad tejido a crochet" width="1530" height="2720" loading="lazy" decoding="async" draggable="false">
+        <svg class="tree-overlay" viewBox="97 294 1337 2207" aria-hidden="true" focusable="false">
+
+          <!-- Luces navideñas (dinámicas): siguen el borde festoneado de cada nivel -->
+          <g id="tree-lights-group">
+            <circle class="tree-light light-twinkle" cx="655" cy="880" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="875" cy="880" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="575" cy="1135" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="765" cy="1172" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="955" cy="1135" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="480" cy="1380" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="765" cy="1428" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="1050" cy="1380" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="420" cy="1625" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="640" cy="1668" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="890" cy="1668" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="1110" cy="1625" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="340" cy="1890" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="560" cy="1940" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="765" cy="1952" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle-alt" cx="970" cy="1940" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+            <circle class="tree-light light-twinkle" cx="1190" cy="1890" r="26" fill="#FFE082" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="5"></circle>
+          </g>
+
+          <!-- Esferas tejidas (dinámicas): dentro del follaje de cada nivel -->
+          <g id="tree-baubles-group">
+            <circle class="tree-bauble" cx="765" cy="805" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="650" cy="1065" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="885" cy="1058" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="615" cy="1300" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="920" cy="1295" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="500" cy="1555" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="765" cy="1560" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="1030" cy="1555" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="390" cy="1775" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="600" cy="1800" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="930" cy="1800" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+            <circle class="tree-bauble" cx="1140" cy="1775" r="46" fill="#D94E5A" stroke="#FFFDF9" stroke-width="6"></circle>
+          </g>
+
+          <!-- Regalos tejidos sobre la base (tocables para abrir deseo) -->
+          <g id="tree-gifts-group" class="cursor-pointer" data-action="open-tree-save">
+            <!-- Regalo Izquierdo -->
+            <g transform="translate(325 2150) scale(5.4)">
+              <rect class="gift-box-1" x="0" y="6" width="44" height="38" rx="10" fill="#FFFDF9" stroke="#D9C3A0" stroke-width="2"></rect>
+              <rect class="gift-ribbon-1" x="18" y="6" width="8" height="38" fill="#D94E5A"></rect>
+              <rect class="gift-ribbon-1" x="0" y="21" width="44" height="8" fill="#D94E5A"></rect>
+              <path class="gift-ribbon-1" d="M22 6 C14 -2, 6 6, 16 8 M22 6 C30 -2, 38 6, 28 8" fill="none" stroke="#D94E5A" stroke-width="3.5" stroke-linecap="round"></path>
+            </g>
+            <!-- Regalo Centro -->
+            <g transform="translate(632 2185) scale(5.9)">
+              <rect class="gift-box-2" x="0" y="6" width="46" height="36" rx="10" fill="#F8BBD0" stroke="#F06BA8" stroke-width="2"></rect>
+              <rect class="gift-ribbon-2" x="19" y="6" width="8" height="36" fill="#76B087"></rect>
+              <rect class="gift-ribbon-2" x="0" y="20" width="46" height="8" fill="#76B087"></rect>
+              <path class="gift-ribbon-2" d="M23 6 C15 -2, 7 6, 17 8 M23 6 C31 -2, 39 6, 29 8" fill="none" stroke="#76B087" stroke-width="3.5" stroke-linecap="round"></path>
+            </g>
+            <!-- Regalo Derecho -->
+            <g transform="translate(977 2150) scale(5.4)">
+              <rect class="gift-box-3" x="0" y="6" width="44" height="38" rx="10" fill="#F4C95D" stroke="#D49B27" stroke-width="2"></rect>
+              <rect class="gift-ribbon-3" x="18" y="6" width="8" height="38" fill="#D94E5A"></rect>
+              <rect class="gift-ribbon-3" x="0" y="21" width="44" height="8" fill="#D94E5A"></rect>
+              <path class="gift-ribbon-3" d="M22 6 C14 -2, 6 6, 16 8 M22 6 C30 -2, 38 6, 28 8" fill="none" stroke="#D94E5A" stroke-width="3.5" stroke-linecap="round"></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <button type="button" data-action="open-tree-save" class="px-gutter-md py-1.5 rounded-full bg-light-surface/90 border border-dashed border-rosa-vibrante text-label-sm font-label text-light-on-surface shadow-sm">
+        🎁 Toca los regalos (o aquí) para guardar tu árbol como PNG
+      </button>
+
+      <!-- Panel de personalización -->
+      <article class="w-full bg-light-surface rounded-lg p-gutter-xs crochet-card-shadow border border-light-outline-variant">
+        <div class="rounded-md border-2 border-dashed border-rosa-fondo-raya p-gutter-md flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-center text-light-on-surface">
+            ¡Personaliza tu árbol!
+          </h2>
+
+          <!-- Control de Esferas -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Esferas tejidas</span>
+            <div class="grid grid-cols-5 gap-gutter-xs">
+              <button type="button" data-action="set-baubles" data-arg="red" class="bauble-btn flex flex-col items-center gap-1 p-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-primary-container" data-bauble="red">
+                <span class="w-5 h-5 rounded-full bg-rojo-navideno border border-crema-calido shadow-sm"></span>
+                <span class="text-label-sm font-label text-light-on-surface">Rojas</span>
+              </button>
+              <button type="button" data-action="set-baubles" data-arg="pink" class="bauble-btn flex flex-col items-center gap-1 p-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-primary-container" data-bauble="pink">
+                <span class="w-5 h-5 rounded-full bg-rosa-vibrante border border-crema-calido shadow-sm"></span>
+                <span class="text-label-sm font-label text-light-on-surface">Rosas</span>
+              </button>
+              <button type="button" data-action="set-baubles" data-arg="gold" class="bauble-btn flex flex-col items-center gap-1 p-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-primary-container" data-bauble="gold">
+                <span class="w-5 h-5 rounded-full bg-amarillo-estrella border border-crema-calido shadow-sm"></span>
+                <span class="text-label-sm font-label text-light-on-surface">Doradas</span>
+              </button>
+              <button type="button" data-action="set-baubles" data-arg="blue" class="bauble-btn flex flex-col items-center gap-1 p-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-primary-container" data-bauble="blue">
+                <span class="w-5 h-5 rounded-full bg-azul-pastel border border-crema-calido shadow-sm"></span>
+                <span class="text-label-sm font-label text-light-on-surface">Azules</span>
+              </button>
+              <button type="button" data-action="set-baubles" data-arg="multi" class="bauble-btn flex flex-col items-center gap-1 p-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-primary-container" data-bauble="multi">
+                <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-rojo-navideno via-amarillo-estrella to-azul-pastel border border-crema-calido shadow-sm"></span>
+                <span class="text-label-sm font-label text-light-on-surface">Multi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Control de Luces -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Luces navideñas</span>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <button type="button" data-action="set-lights" data-arg="warm" class="light-btn py-2 px-1 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-light="warm">✨ Cálidas</button>
+              <button type="button" data-action="set-lights" data-arg="multi" class="light-btn py-2 px-1 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-light="multi">🌈 Multi</button>
+              <button type="button" data-action="set-lights" data-arg="pink" class="light-btn py-2 px-1 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-light="pink">💗 Rosas</button>
+              <button type="button" data-action="set-lights" data-arg="off" class="light-btn py-2 px-1 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-light="off">Apagar</button>
+            </div>
+          </div>
+
+          <!-- Control de Regalos -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Regalos al pie</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" data-action="set-gifts" data-arg="yellow" class="gift-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-gift="yellow">
+                <span class="w-3.5 h-3.5 rounded-full bg-amarillo-estrella"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-rojo-navideno"></span>
+                <span>Dorado</span>
+              </button>
+              <button type="button" data-action="set-gifts" data-arg="pink" class="gift-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-gift="pink">
+                <span class="w-3.5 h-3.5 rounded-full bg-rosa-vibrante"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-crema-calido border border-light-outline"></span>
+                <span>Rosa</span>
+              </button>
+              <button type="button" data-action="set-gifts" data-arg="blue" class="gift-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface" data-gift="blue">
+                <span class="w-3.5 h-3.5 rounded-full bg-azul-pastel"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-verde-crochet"></span>
+                <span>Azul</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Navegación a Juegos -->
+      <button type="button" data-action="go-to-step" data-arg="4" class="btn-cushion w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary border-2 border-dashed border-crema-calido hover:brightness-105 active:translate-y-0.5 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">celebration</span>
+        <span class="font-label text-label-lg">Más Sorpresas Navideñas</span>
+      </button>
+    </section>
+
+    <!-- ==================== PASO 4: CENTRO DE JUEGOS NAVIDEÑOS ==================== -->
+    <section id="step-4" hidden class="flex flex-col gap-gutter-md">
+      <div class="text-center bg-light-surface/95 rounded-lg p-gutter-md border-2 border-dashed border-rosa-fondo-raya shadow-sm">
+        <h1 class="font-headline text-headline-md text-light-on-surface">Juegos en Familia 🎄</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Disfruta estas dinámicas navideñas en tu reunión</p>
+      </div>
+
+      <!-- Pestañas de Juegos -->
+      <div class="w-full">
+        <div role="tablist" aria-label="Juegos navideños" class="grid grid-cols-2 gap-gutter-sm p-1.5 rounded-full bg-light-surface-container-high/70 border border-light-outline-variant shadow-sm">
+          <button role="tab" id="tab-intercambio" aria-selected="true" aria-controls="panel-intercambio" tabindex="0" data-action="switch-game-tab" data-arg="intercambio" class="flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-md rounded-full bg-light-surface text-light-on-surface shadow-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span>
+            <span>Intercambio</span>
+          </button>
+          <button role="tab" id="tab-impostor" aria-selected="false" aria-controls="panel-impostor" tabindex="-1" data-action="switch-game-tab" data-arg="impostor" class="flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-md rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mystery</span>
+            <span>El Impostor</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: SORTEO DE INTERCAMBIO -->
+        <div role="tabpanel" id="panel-intercambio" aria-labelledby="tab-intercambio" class="mt-gutter-md bg-light-surface rounded-lg p-gutter-xs crochet-card-shadow border border-light-outline-variant">
+          <div class="rounded-md border-2 border-dashed border-rosa-fondo-raya p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface">🎁 Amigo Secreto Navideño</h2>
+              <span id="exchange-count" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">4 personas</span>
+            </div>
+
+            <!-- Setup de participantes -->
+            <div id="exchange-setup" class="flex flex-col gap-gutter-md">
+              <div class="flex gap-gutter-sm">
+                <input id="participant-input" type="text" placeholder="Agregar nombre..." class="flex-1 rounded-md border-2 border-light-outline-variant bg-light-surface px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
+                <button type="button" data-action="add-participant" class="px-gutter-md py-2 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg">
+                  <span>+ Agregar</span>
+                </button>
+              </div>
+
+              <div id="participants-list" class="flex flex-wrap gap-gutter-sm"></div>
+
+              <button type="button" data-action="run-exchange-draw" class="btn-cushion w-full py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-dashed border-crema-calido font-label text-label-lg flex items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">casino</span>
+                <span>Sortear Intercambio</span>
+              </button>
+            </div>
+
+            <!-- Pantalla de revelación segura "Pasa el teléfono" -->
+            <div id="exchange-reveal" hidden class="flex flex-col gap-gutter-md">
+              <p class="text-body-md text-light-on-surface-variant text-center">
+                Pasa el teléfono: cada persona toca su nombre en privado para ver a quién le regala.
+              </p>
+
+              <div id="exchange-turn-list" class="grid grid-cols-2 gap-gutter-sm"></div>
+
+              <!-- Modal inline de confirmación privada -->
+              <div id="exchange-secret-box" hidden class="p-gutter-md rounded-lg bg-light-surface-container-low border-2 border-dashed border-rosa-vibrante text-center flex flex-col gap-gutter-sm">
+                <p id="exchange-secret-title" class="font-headline text-title-md text-light-on-surface">Turno de Sofía</p>
+                <div id="exchange-confirm-step" class="flex flex-col gap-gutter-sm">
+                  <p class="text-body-md text-light-on-surface-variant">Asegúrate de que nadie más mire la pantalla.</p>
+                  <button type="button" data-action="confirm-see-secret" class="py-2.5 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+                    <span>Solo yo estoy viendo</span>
+                  </button>
+                </div>
+                <div id="exchange-result-step" hidden class="flex flex-col gap-gutter-sm">
+                  <p class="text-body-md text-light-on-surface-variant">Tu amigo secreto es:</p>
+                  <p id="exchange-target-name" class="font-display text-headline-lg text-light-tertiary">Carlos</p>
+                  <button type="button" data-action="hide-and-pass-exchange" class="py-2.5 px-gutter-md rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">
+                    <span>Ocultar y pasar</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" data-action="reset-exchange" class="text-label-sm font-label text-light-on-surface-variant underline text-center">
+                Reiniciar sorteo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: ADIVINA EL IMPOSTOR -->
+        <div role="tabpanel" id="panel-impostor" aria-labelledby="tab-impostor" hidden class="mt-gutter-md bg-light-surface rounded-lg p-gutter-xs crochet-card-shadow border border-light-outline-variant">
+          <div class="rounded-md border-2 border-dashed border-rosa-fondo-raya p-gutter-md flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md text-light-on-surface">🕵️ Adivina el Impostor</h2>
+
+            <!-- Configuración del juego -->
+            <div id="impostor-setup" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="secret-word-input" class="font-label text-label-sm text-light-on-surface-variant">Palabra Secreta Navideña</label>
+                  <button type="button" data-action="random-secret-word" class="text-label-sm font-label text-light-primary underline">🎲 Sugerencia</button>
+                </div>
+                <div class="relative flex items-center">
+                  <input id="secret-word-input" type="password" value="Buñuelos" class="w-full rounded-md border-2 border-light-outline-variant bg-light-surface pl-3 pr-10 py-2 text-body-md text-light-on-surface focus:border-light-primary">
+                  <button type="button" data-action="toggle-secret-visibility" aria-label="Mostrar u ocultar palabra" class="absolute right-2.5 text-light-on-surface-variant">
+                    <span id="secret-eye-icon" class="material-symbols-outlined text-title-md">visibility</span>
+                  </button>
+                </div>
+
+                <label for="impostor-hint-input" class="font-label text-label-sm text-light-on-surface-variant mt-gutter-xs">Pista para el impostor</label>
+                <input id="impostor-hint-input" type="text" value="Es un postre navideño frito" maxlength="70" placeholder="Ayúdalo sin revelar la palabra" class="w-full rounded-md border-2 border-light-outline-variant bg-light-surface px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary">
+                <p class="text-label-sm font-body text-light-on-surface-variant">El impostor no ve la palabra, solo esta pista.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Jugadores (3-12)</span>
+                  <select id="impostor-players" class="rounded-md border-2 border-light-outline-variant bg-light-surface py-2 px-3 text-body-md text-light-on-surface">
+                    <option value="3">3 jugadores</option>
+                    <option value="4">4 jugadores</option>
+                    <option value="5">5 jugadores</option>
+                    <option value="6" selected>6 jugadores</option>
+                    <option value="7">7 jugadores</option>
+                    <option value="8">8 jugadores</option>
+                    <option value="9">9 jugadores</option>
+                    <option value="10">10 jugadores</option>
+                    <option value="12">12 jugadores</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Impostores</span>
+                  <select id="impostor-count" class="rounded-md border-2 border-light-outline-variant bg-light-surface py-2 px-3 text-body-md text-light-on-surface">
+                    <option value="1" selected>1 impostor</option>
+                    <option value="2">2 impostores</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" data-action="start-impostor-game" class="btn-cushion w-full py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-dashed border-crema-calido font-label text-label-lg">
+                <span>Comenzar Turnos</span>
+              </button>
+            </div>
+
+            <!-- Turnos -->
+            <div id="impostor-turn" hidden class="flex flex-col items-center text-center gap-gutter-md">
+              <span id="impostor-turn-badge" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Jugador 1 de 6</span>
+              <div id="impostor-hold-card" class="w-full py-10 px-gutter-md rounded-lg bg-light-surface-container-low border-2 border-dashed border-rosa-vibrante select-none cursor-pointer flex flex-col items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-display-lg-mobile text-light-primary">touch_app</span>
+                <p id="impostor-role-title" class="font-headline text-headline-md text-light-on-surface">Mantén presionado</p>
+                <p id="impostor-role-desc" class="font-body text-body-md text-light-on-surface-variant">o toca para revelar tu rol secreto</p>
+              </div>
+
+              <button type="button" data-action="next-impostor-turn" class="w-full py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">
+                <span>Ocultar y siguiente jugador</span>
+              </button>
+            </div>
+
+            <!-- Votación y Revelación Final -->
+            <div id="impostor-vote" hidden class="flex flex-col items-center text-center gap-gutter-md">
+              <p class="font-headline text-title-md text-light-on-surface">🗣️ ¡Momento de debatir y votar!</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Cada jugador da una pista sin decir la palabra. ¿Quién es el impostor?</p>
+              <div id="impostor-final-reveal" hidden class="w-full p-gutter-md rounded-lg bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary">
+                <p id="impostor-final-text" class="font-headline text-title-md"></p>
+              </div>
+              <button id="btn-reveal-impostor" type="button" data-action="show-final-impostor" class="btn-cushion w-full py-3 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg">
+                <span>Revelar al Impostor</span>
+              </button>
+              <button type="button" data-action="reset-impostor" class="text-label-sm font-label text-light-on-surface-variant underline">
+                Jugar otra ronda
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón para volver al árbol -->
+      <button type="button" data-action="go-to-step" data-arg="3" class="w-full py-2.5 rounded-full bg-light-surface/90 border-2 border-dashed border-verde-crochet font-label text-label-lg text-light-on-surface shadow-sm">
+        <span>🎄 Volver a mi Árbol Crochet</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Modal: guardar tu árbol decorado como imagen PNG -->
+  <div id="tree-save-modal" hidden class="fixed inset-0 z-50 bg-marron-oscuro/45 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xs bg-light-surface rounded-xl p-gutter-xs crochet-card-shadow border-2 border-light-outline-variant">
+      <div class="rounded-lg border-2 border-dashed border-rosa-vibrante p-gutter-md flex flex-col items-center gap-gutter-md">
+        <div class="text-center flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Tu árbol para guardar 🎄</h3>
+          <p id="tree-save-status" class="font-body text-body-md text-light-on-surface-variant">Preparando tu imagen…</p>
+        </div>
+        <img id="tree-save-preview" alt="Tu árbol de Navidad decorado" hidden class="h-[46vh] w-auto rounded-lg border border-light-outline-variant bg-villa-stripes">
+        <a id="tree-save-download" hidden href="#" download="mi-arbol-villa-art.png" class="btn-cushion w-full inline-flex items-center justify-center gap-gutter-sm py-2.5 px-gutter-lg rounded-full bg-light-primary text-light-on-primary border-2 border-dashed border-crema-calido font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span>Guardar imagen (PNG)</span>
+        </a>
+        <button type="button" id="btn-share-tree" data-action="share-tree-image" hidden class="w-full inline-flex items-center justify-center gap-gutter-sm py-2.5 px-gutter-lg rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+          <span>Compartir</span>
+        </button>
+        <button type="button" data-action="close-tree-save" class="text-label-sm font-label text-light-on-surface-variant underline">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/cliente/main.js"></script>
+</body>
+</html>

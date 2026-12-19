@@ -1,0 +1,149 @@
+/* =========================================================
+   Villa Art · Experiencia del cliente
+   Sobre, tarjeta 3D, árbol (luces) y nieve.
+   ========================================================= */
+
+/* ---------- Tarjeta 3D (flip) ---------- */
+.flip-perspective { perspective: 1200px; }
+/* La tarjeta es una imagen: el contenedor reserva su alto con la misma proporción,
+   así los botones quedan debajo y no encima. */
+.flip-inner {
+  aspect-ratio: 2394 / 1696;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* ---------- Carta (imagen frontal + nombre / dedicatoria) ---------- */
+.card-art {
+  position: relative;
+  aspect-ratio: 2394 / 1696;          /* proporción de cartafrente.png */
+  overflow: hidden;
+  border-radius: 18px;
+  background: #F8BBD0;                /* se ve mientras carga la imagen */
+  box-shadow: 0 14px 30px -8px rgba(74, 53, 59, 0.26), 0 4px 0 rgba(248, 187, 208, 0.8);
+  isolation: isolate;
+  transform: translateZ(0);           /* evita que Safari pierda los bordes redondeados al girar */
+}
+.card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.card-art-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.card-recipient {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  fill: #3C3C3C;
+}
+.card-dedication {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 56px;                    /* unidades del viewBox: escalan con la imagen */
+  line-height: 1.3;
+  color: #3C3C3C;
+}
+
+/* ---------- Sobre animado ---------- */
+/* La carta del sobre es la misma del paso 2 (misma imagen y proporción), así
+   puede crecer hasta convertirse en la carta grande. Se centra con `left` (no
+   con translate de Tailwind) para que `transform` quede libre para la subida. */
+.envelope-card {
+  left: 60px;
+  top: 58px;
+  width: 188px;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.envelope-card .card-art {
+  border-radius: 12px;
+  box-shadow: 0 6px 14px -4px rgba(74, 53, 59, 0.38);
+}
+.envelope-open .envelope-card { transform: translateY(-70px); }
+.envelope-recipient {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  fill: #7A3B52;
+}
+
+/* Al abrir, el resto del paso 1 se desvanece y la carta queda sola */
+#step-1.is-opening > :not(#envelope-wrapper),
+#step-1.is-opening #envelope-wrapper > :not(#envelope-card) {
+  opacity: 0;
+  transition: opacity 320ms ease 120ms;
+}
+#step-2 .card-controls { transition: opacity 420ms ease 220ms; }
+#step-2.is-entering .card-controls { opacity: 0; }
+
+/* ---------- Árbol (foto + esferas, luces y regalos) ---------- */
+.tree-stage {
+  position: relative;
+  aspect-ratio: 1337 / 2207;          /* recorte centrado del árbol con 20 px de margen */
+  height: clamp(320px, 50vh, 420px);
+}
+.tree-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 57.3%;         /* ubica el recorte: estrellas arriba, base abajo */
+  filter: drop-shadow(0 10px 12px rgba(74, 53, 59, 0.2));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tree-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Nieve ---------- */
+@keyframes floatSnow {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.75; }
+  50%      { transform: translateY(10px) rotate(12deg); opacity: 1; }
+}
+.animate-snow-slow { animation: floatSnow 5s ease-in-out infinite; }
+.animate-snow-fast { animation: floatSnow 3.6s ease-in-out infinite 0.8s; }
+
+/* ---------- Luces del árbol ---------- */
+@keyframes twinkleLight {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.86); }
+}
+.light-twinkle,
+.light-twinkle-alt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkleLight 1.3s ease-in-out infinite;
+}
+.light-twinkle-alt { animation-delay: 0.65s; }
+.tree-light.is-off { animation: none; }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .animate-snow-slow, .animate-snow-fast,
+  .light-twinkle, .light-twinkle-alt { animation: none !important; }
+  .flip-inner, .envelope-card, .card-controls { transition: none !important; }
+}

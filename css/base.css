@@ -1,0 +1,54 @@
+/* =========================================================
+   Villa Art · Base compartida (cliente + admin)
+   Fondo rayado, botones acolchados, sombras y confeti.
+   ========================================================= */
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] { display: none !important; }
+
+/* Fondo Rosita Villa Art con rayas verticales */
+.bg-villa-stripes {
+  background-color: #FCE4EC;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FCE4EC 0px, #FCE4EC 22px,
+    #F8BBD0 22px, #F8BBD0 44px
+  );
+}
+
+/* Botón acolchado 3D */
+.btn-cushion {
+  box-shadow: 0 5px 0 rgba(74, 53, 59, 0.22), 0 8px 18px rgba(198, 73, 133, 0.22);
+}
+.btn-cushion:active {
+  box-shadow: 0 2px 0 rgba(74, 53, 59, 0.22), 0 4px 10px rgba(198, 73, 133, 0.2);
+}
+
+/* Sombra cálida crochet */
+.crochet-card-shadow {
+  box-shadow: 0 14px 30px -8px rgba(74, 53, 59, 0.18), 0 4px 0 rgba(248, 187, 208, 0.8);
+}
+
+/* Confeti (usado por js/shared/confetti.js) */
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(420px) rotate(320deg); opacity: 0; }
+}
+.confetti-piece {
+  animation: confettiFall 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece { animation-duration: 0.01ms !important; }
+}
